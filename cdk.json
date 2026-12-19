@@ -1,0 +1,14 @@
+{
+  "app": "npx tsx infra/bin/app.ts",
+  "watch": {
+    "include": [
+      "infra/**",
+      "functions/**"
+    ]
+  },
+  "context": {
+    "modelId": "global.anthropic.claude-sonnet-5-5",
+    "scheduleEnabled": true,
+    "scheduleRateMinutes": 30
+  }
+}

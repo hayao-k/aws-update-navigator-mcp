@@ -1,0 +1,188 @@
+{
+ "metadata": {
+  "count": 3,
+  "totalHits": 23572
+ },
+ "items": [
+  {
+   "item": {
+    "id": "whats-new-v2#fe90283f-e98b-4de6-bf08-954d892309fa",
+    "locale": "en_US",
+    "directoryId": "whats-new-v2",
+    "name": "fe90283f-e98b-4de6-bf08-954d892309fa",
+    "dateCreated": "2026-11-21T17:21:20+0000",
+    "dateUpdated": "2026-11-21T17:22:20+0000",
+    "additionalFields": {
+     "nofollow": "0",
+     "noindex": "0",
+     "nosnippet": "0",
+     "postBody": "<p>AWS Quick now supports plugins, agents, skills, connectors, and flows built for a specific task, role, or use case. Most work draws on several of these at once: connectors to reach your systems, skills for how your team works, agents to reason through tasks, and flows to orchestrate each process. Plugins package these capabilities together, so users can install everything a job needs in one step.</p>\n<p>To get started, users can browse and install official plugins from AWS, such as the Calendar and Meetings Assistant, which helps users plan time away and turn meeting notes into action items, or the Sales Development plugin, which takes a prospect from lead research to outreach and a proposal. More than 100 skills and plugins cover everyday productivity, roles such as finance, marketing and legal, industries, and popular business applications.</p>\n<p>Builders can also create their own custom plugins for their team, department, or organization. Just describe the job in chat, and Quick assembles the plugin. Then share it for teammates to discover.</p>\n<p>This is available in all Regions where AWS Quick is available.</p>\n<p>To learn more, see the <a href=\"https://docs.aws.amazon.com/quick/latest/userguide/what-is.html\">AWS Quick User Guide</a>. To get started with Quick, visit <a href=\"https://aws.amazon.com/quick/\">AWS Quick</a>.</p>\n",
+     "headlineUrl": "/about-aws/whats-new/2026/11/aws-quick-plugins-bundle-agents-skills-connectors-flows/",
+     "postDateTime": "2026-11-21T02:58:00Z",
+     "headline": "AWS Quick now supports plugins to bundle agents, skills, connectors and flows"
+    }
+   },
+   "tags": [
+    {
+     "id": "whats-new-v2#general-products#aiml",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#general-products",
+     "name": "aiml",
+     "description": "general:products/aiml",
+     "dateCreated": "2023-11-09T14:37:31+0000",
+     "dateUpdated": "2023-11-09T14:37:31+0000"
+    },
+    {
+     "id": "whats-new-v2#year#2026",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#year",
+     "name": "2026",
+     "description": "description placeholder",
+     "dateCreated": "2025-12-05T19:55:40+0000",
+     "dateUpdated": "2025-12-05T19:55:40+0000"
+    },
+    {
+     "id": "whats-new-v2#marketing-marchitecture#business-productivity",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#marketing-marchitecture",
+     "name": "business-productivity",
+     "description": "marketing:marchitecture/business-productivity",
+     "dateCreated": "2023-11-09T13:51:38+0000",
+     "dateUpdated": "2023-11-09T13:51:38+0000"
+    },
+    {
+     "id": "whats-new-v2#marketing-marchitecture#artificial-intelligence",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#marketing-marchitecture",
+     "name": "artificial-intelligence",
+     "description": "marketing:marchitecture/artificial-intelligence",
+     "dateCreated": "2023-11-07T19:26:14+0000",
+     "dateUpdated": "2023-11-07T19:26:14+0000"
+    },
+    {
+     "id": "whats-new-v2#general-products#amazon-quicksuite0",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#general-products",
+     "name": "amazon-quick-suite",
+     "description": "description placeholder",
+     "dateCreated": "2025-10-09T17:16:20+0000",
+     "dateUpdated": "2025-10-09T17:16:20+0000"
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": "whats-new-v2#75dcd7d1-f29a-47cf-a500-f7a6aef55f5d",
+    "locale": "en_US",
+    "directoryId": "whats-new-v2",
+    "name": "75dcd7d1-f29a-47cf-a500-f7a6aef55f5d",
+    "dateCreated": "2026-11-21T00:57:10+0000",
+    "dateUpdated": "2026-11-21T01:14:47+0000",
+    "additionalFields": {
+     "nofollow": "0",
+     "noindex": "0",
+     "nosnippet": "0",
+     "postBody": "<p>Amazon CloudWatch Omni now supports collecting Azure resource logs, Azure Monitor platform metrics, virtual network (VNet) flow logs, and traces from Application Insights. Teams that run workloads on both AWS and Azure no longer need separate monitoring tools or custom pipelines to see their whole environment. Central operations, DevOps, and site reliability engineering (SRE) teams can now view Azure telemetry alongside their AWS telemetry in one place.</p>\n<p>To get started, connect a Microsoft Entra ID tenant to your AWS account and Region. You can choose the telemetry types, subscriptions, Azure regions, resource types, and tags to collect. Azure telemetry lands in Amazon CloudWatch, and Omni spaces can monitor applications and infrastructure across cloud providers. For example, during an incident you can trace a slow request from an Azure-hosted service to its AWS dependencies without switching consoles. You can set up the connectors in the Amazon CloudWatch Omni console or with the AWS CLI.</p>\n<p>Azure telemetry collection is available in all Azure Public Regions and can be ingested to all regions where CloudWatch Omni is available. To get started, visit the &nbsp;<a href=\"https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-platform-telemetry-from-microsoft-azure.html\">CloudWatch Omni User Guide&nbsp;</a> and for pricing visit&nbsp;<a href=\"https://aws.amazon.com/cognito/pricing/\">pricing page.</a></p>\n",
+     "headlineUrl": "/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure",
+     "postDateTime": "2026-11-21T01:10:00Z",
+     "headline": "Amazon CloudWatch Omni now supports Microsoft Azure platform logs, metrics and traces"
+    }
+   },
+   "tags": [
+    {
+     "id": "GLOBAL#aws-technology-categories#management-and-governance",
+     "locale": "en_US",
+     "tagNamespaceId": "GLOBAL#aws-technology-categories",
+     "name": "Management & Governance",
+     "description": "description placeholder",
+     "dateCreated": "2025-05-01T17:24:34+0000",
+     "dateUpdated": "2025-05-01T17:24:34+0000"
+    },
+    {
+     "id": "GLOBAL#aws-aws-products-and-services#amazon-cloudwatch",
+     "locale": "en_US",
+     "tagNamespaceId": "GLOBAL#aws-aws-products-and-services",
+     "name": "Amazon CloudWatch",
+     "description": "description placeholder",
+     "dateCreated": "2025-05-01T17:24:17+0000",
+     "dateUpdated": "2025-05-01T17:24:17+0000"
+    },
+    {
+     "id": "GLOBAL#local-tags-global-year#2026",
+     "locale": "en_US",
+     "tagNamespaceId": "GLOBAL#local-tags-global-year",
+     "name": "2026",
+     "description": "description placeholder",
+     "dateCreated": "2025-05-13T17:09:44+0000",
+     "dateUpdated": "2025-05-13T17:09:44+0000"
+    }
+   ]
+  },
+  {
+   "item": {
+    "id": "whats-new-v2#49ba4ef0-32ac-404d-9041-0237ba701978",
+    "locale": "en_US",
+    "directoryId": "whats-new-v2",
+    "name": "49ba4ef0-32ac-404d-9041-0237ba701978",
+    "dateCreated": "2026-11-21T17:25:12+0000",
+    "dateUpdated": "2026-11-21T17:26:48+0000",
+    "additionalFields": {
+     "nofollow": "0",
+     "noindex": "0",
+     "nosnippet": "0",
+     "postBody": "<p>The AWS Quick web app now brings the Quick desktop experience to your browser. Create, share, and use the same agents and skills as on desktop, with the same connectors. Start each day with a daily briefing and a prioritized feed of the email and messages that need your attention. Quick keeps your conversations, agents, and files synchronized across web, desktop, and mobile, so work you start on one surface carries over to the others. Your dashboards, topics, and spaces work as before.</p>\n<p>Additionally, agents you start or schedule from the web keep running after you close your browser. Schedule an agent in the morning, answer its questions from the mobile app between meetings, and review the results on your desktop. Mission Control shows what your agents have finished and where they need your input. The Quick browser extension and Microsoft 365 add-ins for Word, Excel, PowerPoint, and Outlook are also updated.</p>\n<p>These updates are available in the following AWS Regions: US East (N. Virginia), US West (Oregon), Europe (Frankfurt), Europe (Ireland), Europe (London), Asia Pacific (Sydney), Asia Pacific (Tokyo), and US East (N. Virginia).</p>\n<p>Existing Quick users can sign in to the web app to get started, or download the desktop app <a href=\"https://aws.amazon.com/quick/download/\">here</a>. The Quick mobile app is available for free from the <a href=\"https://apps.apple.com/us/app/amazon-quick/id1148226615\">Apple App Store</a> and <a href=\"https://play.google.com/store/apps/details?id=com.amazonaws.quicksight.mobile&amp;hl=en_US\">Google Play Store</a>. To learn more, see the <a href=\"https://docs.aws.amazon.com/quick/latest/userguide/\">AWS Quick User Guide</a>.</p>\n",
+     "headlineUrl": "/about-aws/whats-new/2026/11/aws-quick-launches-new-web-experience-updated-browser-extension-microsoft-365-add-ins/",
+     "postDateTime": "2026-11-21T00:27:00Z",
+     "headline": "AWS Quick launches a new web experience with updated browser extension and Microsoft 365 add-ins"
+    }
+   },
+   "tags": [
+    {
+     "id": "whats-new-v2#year#2026",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#year",
+     "name": "2026",
+     "description": "description placeholder",
+     "dateCreated": "2025-12-05T19:55:40+0000",
+     "dateUpdated": "2025-12-05T19:55:40+0000"
+    },
+    {
+     "id": "whats-new-v2#marketing-marchitecture#business-productivity",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#marketing-marchitecture",
+     "name": "business-productivity",
+     "description": "marketing:marchitecture/business-productivity",
+     "dateCreated": "2023-11-09T13:51:38+0000",
+     "dateUpdated": "2023-11-09T13:51:38+0000"
+    },
+    {
+     "id": "whats-new-v2#general-products#aiml",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#general-products",
+     "name": "aiml",
+     "description": "general:products/aiml",
+     "dateCreated": "2023-11-09T14:37:31+0000",
+     "dateUpdated": "2023-11-09T14:37:31+0000"
+    },
+    {
+     "id": "whats-new-v2#general-products#amazon-quicksuite0",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#general-products",
+     "name": "amazon-quick-suite",
+     "description": "description placeholder",
+     "dateCreated": "2025-10-09T17:16:20+0000",
+     "dateUpdated": "2025-10-09T17:16:20+0000"
+    },
+    {
+     "id": "whats-new-v2#marketing-marchitecture#artificial-intelligence",
+     "locale": "en_US",
+     "tagNamespaceId": "whats-new-v2#marketing-marchitecture",
+     "name": "artificial-intelligence",
+     "description": "marketing:marchitecture/artificial-intelligence",
+     "dateCreated": "2023-11-07T19:26:14+0000",
+     "dateUpdated": "2023-11-07T19:26:14+0000"
+    }
+   ]
+  }
+ ]
+}

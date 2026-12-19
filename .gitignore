@@ -1,0 +1,9 @@
+node_modules/
+cdk.out/
+*.js.map
+.env
+coverage/
+cdk-outputs.json
+drafts/
+cdk.context.json
+docs/architecture.drawio
