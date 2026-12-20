@@ -8,6 +8,8 @@ AWS What's New を定期的に取得し、Amazon Bedrock AgentCore harness で�
 
 ## 構成
 
+アーキテクチャ図: [docs/architecture.drawio](docs/architecture.drawio)（draw.io 形式。AWS Architecture Icons の `mxgraph.aws4` ライブラリを使用）
+
 ```
 EventBridge Scheduler
   ├─ 30分ごと  {"lookbackHours": 168}   通常実行（7 日）
