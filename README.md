@@ -1,14 +1,33 @@
-# aws-update-navigator-mcp
+<p align="center">
+  <img src="docs/images/header.svg" alt="aws-update-navigator-mcp: AWS のアップデートを日本語で解説して Slack に投稿し、過去の解説を MCP サーバーとして検索できるようにします" width="100%">
+</p>
 
 AWS What's New を定期的に取得し、Amazon Bedrock AgentCore harness で日本語の解説（概要・アップデートからわかること・何ができるようになったか）を生成して Slack に投稿します。
 解説はアーカイブし、AgentCore Gateway 経由の MCP サーバーとして検索・参照できるようにしています。
 [hayao-k/aws-update-navigator](https://github.com/hayao-k/aws-update-navigator) の後継です。設計と経緯は [PLAN.md](PLAN.md) を参照してください。
 
-> 現在は Phase 3（MCP 提供）まで実装済みです。画像カードは Phase 4 で追加します。
+## 主な機能
+
+<p align="center">
+  <img src="docs/images/features.svg" alt="主な機能: 遅れて掲載された記事も拾う、事実と推測を分けて解説、日英のハイブリッド検索、2 種類の認証で MCP を提供" width="100%">
+</p>
+
+## Slack への投稿
+
+<p align="center">
+  <img src="docs/images/slack-preview.svg" alt="Slack への投稿イメージ。チャンネルにはタイトルとリンク、スレッドには解説を投稿します" width="100%">
+</p>
 
 ## 構成
 
-アーキテクチャ図: [docs/architecture.drawio](docs/architecture.drawio)（draw.io 形式。AWS Architecture Icons の `mxgraph.aws4` ライブラリを使用）
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="構成図: EventBridge Scheduler、Step Functions、AgentCore harness、Slack、S3 Vectors、AgentCore Gateway" width="100%">
+</p>
+
+AWS のアイコンを使った詳しい図は [docs/architecture.drawio](docs/architecture.drawio)（draw.io 形式）にあります。
+
+<details>
+<summary>処理の流れ（テキスト版）</summary>
 
 ```
 EventBridge Scheduler
@@ -30,6 +49,8 @@ Claude Code など ──(SigV4: mcp-proxy-for-aws-cli)──▶ AgentCore Gatew
                                                            ├─ get_update      DynamoDB から解説全文
                                                            └─ list_recent     DynamoDB から最近の解説一覧
 ```
+
+</details>
 
 ### 記事の status
 ```

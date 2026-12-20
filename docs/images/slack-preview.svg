@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title">
+  <title id="title">Slack への投稿イメージ: チャンネルにはタイトルとリンク、スレッドには概要・アップデートからわかること・何ができるようになったか・注意点・関連する過去のアップデートを投稿する</title>
+  <defs>
+    <clipPath id="left"><rect x="0.5" y="0.5" width="559" height="519" rx="14"/></clipPath>
+    <clipPath id="right"><rect x="590.5" y="0.5" width="609" height="519" rx="14"/></clipPath>
+    <linearGradient id="avatar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9900"/>
+      <stop offset="1" stop-color="#e7157b"/>
+    </linearGradient>
+  </defs>
+  <style>
+    svg { --win: #ffffff; --head: #f8f8f8; --border: #dddddd; --text: #1d1c1d; --muted: #616061; --link: #1264a3; --bar: #e8e8e8; --barlink: #d6e6f5; --badge: #e8e8e8; --hl: #fff8e6; }
+    @media (prefers-color-scheme: dark) {
+      svg { --win: #1a1d21; --head: #222529; --border: #35373b; --text: #d1d2d3; --muted: #ababad; --link: #1d9bd1; --bar: #2c2f33; --barlink: #1f3647; --badge: #35373b; --hl: #2b2618; }
+    }
+    text { font-family: 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; }
+    .win { fill: var(--win); stroke: var(--border); }
+    .head { fill: var(--head); }
+    .sep { stroke: var(--border); }
+    .ch { font-size: 15px; font-weight: 700; fill: var(--text); }
+    .name { font-size: 14.5px; font-weight: 700; fill: var(--text); }
+    .time { font-size: 12px; fill: var(--muted); }
+    .badge { fill: var(--badge); }
+    .badge-t { font-size: 10.5px; font-weight: 700; fill: var(--muted); }
+    .link { font-size: 14.5px; font-weight: 700; fill: var(--link); }
+    .txt { font-size: 14px; fill: var(--text); }
+    .meta { font-size: 12.5px; fill: var(--muted); }
+    .h { font-size: 14px; font-weight: 700; fill: var(--text); }
+    .bar { fill: var(--bar); }
+    .barlink { fill: var(--barlink); }
+    .ctx { font-size: 11.5px; fill: var(--muted); }
+    .reply { font-size: 13px; font-weight: 700; fill: var(--link); }
+    .hl { fill: var(--hl); }
+    @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    .bar, .barlink { animation: shimmer 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .bar, .barlink { animation: none; } }
+  </style>
+
+  <!-- ===== channel ===== -->
+  <rect class="win" x="0.5" y="0.5" width="559" height="519" rx="14"/>
+  <g clip-path="url(#left)">
+    <rect class="head" x="0" y="0" width="560" height="52"/>
+    <line class="sep" x1="0" y1="52" x2="560" y2="52"/>
+    <text class="ch" x="22" y="32"># aws-updates</text>
+
+    <!-- message 1 (highlighted) -->
+    <rect class="hl" x="0" y="66" width="560" height="160"/>
+    <rect x="22" y="80" width="40" height="40" rx="8" fill="url(#avatar)"/>
+    <text x="42" y="107" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle" style="font-family:'Segoe UI',sans-serif">A</text>
+    <text class="name" x="76" y="94">AWS Update Navigator</text>
+    <rect class="badge" x="246" y="82" width="38" height="16" rx="3"/>
+    <text class="badge-t" x="253" y="94">アプリ</text>
+    <text class="time" x="294" y="94">9:30</text>
+    <text class="link" x="76" y="122">日本語のタイトル（記事へのリンク）</text>
+    <text class="txt" x="76" y="145">Original English headline of the update</text>
+    <text class="meta" x="76" y="172">📅 掲載日時（JST）    🏷️ 対象のサービス</text>
+    <rect x="76" y="186" width="14" height="14" rx="3" fill="url(#avatar)"/>
+    <text class="reply" x="98" y="198">1 件の返信</text>
+
+    <!-- message 2 (dimmed) -->
+    <g opacity="0.6">
+      <rect x="22" y="246" width="40" height="40" rx="8" fill="url(#avatar)"/>
+      <text class="name" x="76" y="260">AWS Update Navigator</text>
+      <rect class="barlink" x="76" y="274" width="300" height="12" rx="6"/>
+      <rect class="bar" x="76" y="296" width="400" height="10" rx="5"/>
+      <rect class="bar" x="76" y="318" width="220" height="9" rx="4.5"/>
+    </g>
+    <g opacity="0.35">
+      <rect x="22" y="356" width="40" height="40" rx="8" fill="url(#avatar)"/>
+      <text class="name" x="76" y="370">AWS Update Navigator</text>
+      <rect class="barlink" x="76" y="384" width="340" height="12" rx="6"/>
+      <rect class="bar" x="76" y="406" width="370" height="10" rx="5"/>
+      <rect class="bar" x="76" y="428" width="200" height="9" rx="4.5"/>
+    </g>
+    <text class="meta" x="22" y="496">チャンネルには 1 件ずつ、タイトルとリンクを投稿</text>
+  </g>
+
+  <!-- ===== thread ===== -->
+  <rect class="win" x="590.5" y="0.5" width="609" height="519" rx="14"/>
+  <g clip-path="url(#right)">
+    <rect class="head" x="590" y="0" width="610" height="52"/>
+    <line class="sep" x1="590" y1="52" x2="1200" y2="52"/>
+    <text class="ch" x="612" y="32">スレッド</text>
+    <text class="time" x="686" y="32"># aws-updates</text>
+
+    <rect x="612" y="70" width="40" height="40" rx="8" fill="url(#avatar)"/>
+    <text x="632" y="97" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle" style="font-family:'Segoe UI',sans-serif">A</text>
+    <text class="name" x="666" y="84">AWS Update Navigator</text>
+    <rect class="badge" x="836" y="72" width="38" height="16" rx="3"/>
+    <text class="badge-t" x="843" y="84">アプリ</text>
+    <text class="time" x="884" y="84">9:30</text>
+
+    <text class="h" x="666" y="114">📝 概要</text>
+    <rect class="bar" x="666" y="124" width="500" height="10" rx="5"/>
+    <rect class="bar" x="666" y="142" width="360" height="10" rx="5"/>
+
+    <text class="h" x="666" y="180">📌 アップデートからわかること</text>
+    <text class="txt" x="668" y="202">•</text>
+    <rect class="bar" x="682" y="193" width="440" height="10" rx="5"/>
+    <text class="txt" x="668" y="222">•</text>
+    <rect class="bar" x="682" y="213" width="390" height="10" rx="5"/>
+    <text class="txt" x="668" y="242">•</text>
+    <rect class="bar" x="682" y="233" width="300" height="10" rx="5"/>
+
+    <text class="h" x="666" y="280">💡 何ができるようになったか</text>
+    <text class="txt" x="666" y="302">1.</text>
+    <rect class="bar" x="684" y="293" width="330" height="10" rx="5"/>
+    <text class="meta" x="1022" y="302">（対象: …）</text>
+    <text class="txt" x="666" y="322">2.</text>
+    <rect class="bar" x="684" y="313" width="270" height="10" rx="5"/>
+    <text class="meta" x="962" y="322">（対象: …）</text>
+
+    <text class="h" x="666" y="360">⚠️ 注意点</text>
+    <rect class="bar" x="666" y="370" width="420" height="10" rx="5"/>
+
+    <text class="h" x="666" y="408">🔗 関連する過去のアップデート</text>
+    <text class="txt" x="668" y="430">•</text>
+    <rect class="barlink" x="682" y="421" width="360" height="10" rx="5"/>
+    <text class="txt" x="668" y="450">•</text>
+    <rect class="barlink" x="682" y="441" width="300" height="10" rx="5"/>
+
+    <text class="ctx" x="666" y="482">解説の確度: 高  |  「何ができるようになったか」は記事からの推測です</text>
+    <text class="ctx" x="666" y="500">Powered by Amazon Bedrock AgentCore</text>
+  </g>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title">
+  <title id="title">構成: EventBridge Scheduler が Step Functions を起動し、AgentCore harness で解説して Slack に投稿する。解説は S3 Vectors に索引し、AgentCore Gateway 経由の MCP で検索できる</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="arrowhead"/>
+    </marker>
+    <marker id="arrow-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b8cf8"/>
+    </marker>
+  </defs>
+  <style>
+    svg { --card: #ffffff; --text: #1f2328; --muted: #59636e; --line: #8c959f; --ext: #6e7781; --tint: 0.07; --tint-strong: 0.16; }
+    @media (prefers-color-scheme: dark) {
+      svg { --card: #0d1117; --text: #e6edf3; --muted: #9198a1; --line: #6e7681; --ext: #9198a1; --tint: 0.12; --tint-strong: 0.24; }
+    }
+    text { font-family: 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif; }
+    .base { fill: var(--card); }
+    .card { fill: var(--c); fill-opacity: var(--tint); stroke: var(--c); stroke-opacity: 0.55; stroke-width: 1.2; }
+    .card.strong { fill-opacity: var(--tint-strong); stroke-opacity: 0.9; stroke-width: 1.8; }
+    .cap { font: 700 10.5px ui-monospace, 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.8px; fill: var(--c); }
+    .t { font-size: 15px; font-weight: 700; fill: var(--text); }
+    .s { font-size: 12.5px; fill: var(--muted); }
+    .group { fill: none; stroke: #e7157b; stroke-opacity: 0.7; stroke-width: 1.2; }
+    .group-tag { fill: var(--card); stroke: #e7157b; stroke-opacity: 0.7; stroke-width: 1.2; }
+    .group-label { font-size: 13px; font-weight: 700; fill: #e7157b; }
+    .arrowhead { fill: var(--line); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 1.8; stroke-dasharray: 7 6; animation: dash 1.2s linear infinite; }
+    .mcp { fill: none; stroke: #8b8cf8; stroke-width: 1.8; stroke-dasharray: 3 5; animation: dash 1.6s linear infinite; }
+    .edge-label { font-size: 12px; fill: var(--muted); }
+    .legend { font-size: 12px; fill: var(--muted); }
+    @keyframes dash { to { stroke-dashoffset: -26; } }
+    @media (prefers-reduced-motion: reduce) { .flow, .mcp { animation: none; } }
+  </style>
+
+  <rect class="group" x="230" y="52" width="748" height="136" rx="18"/>
+  <rect class="group-tag" x="248" y="40" width="160" height="24" rx="12"/>
+  <text class="group-label" x="264" y="57">AWS Step Functions</text>
+
+  <g style="--c:#e7157b">
+    <rect class="base" x="20" y="92" width="178" height="76" rx="12"/>
+    <rect class="card" x="20" y="92" width="178" height="76" rx="12"/>
+    <text class="cap" x="36" y="114">AMAZON EVENTBRIDGE</text>
+    <text class="t" x="36" y="137">Scheduler</text>
+    <text class="s" x="36" y="156">30 分ごと・毎日 1 回</text>
+  </g>
+  <g style="--c:#ed7100">
+    <rect class="base" x="248" y="92" width="160" height="76" rx="12"/>
+    <rect class="card" x="248" y="92" width="160" height="76" rx="12"/>
+    <text class="cap" x="264" y="114">AWS LAMBDA</text>
+    <text class="t" x="264" y="137">Collect</text>
+    <text class="s" x="264" y="156">取得・重複排除</text>
+  </g>
+  <g style="--c:#01a88d">
+    <rect class="base" x="428" y="92" width="172" height="76" rx="12"/>
+    <rect class="card strong" x="428" y="92" width="172" height="76" rx="12"/>
+    <text class="cap" x="444" y="114">BEDROCK AGENTCORE</text>
+    <text class="t" x="444" y="137">Explain</text>
+    <text class="s" x="444" y="156">harness で解説を生成</text>
+  </g>
+  <g style="--c:#ed7100">
+    <rect class="base" x="620" y="92" width="160" height="76" rx="12"/>
+    <rect class="card" x="620" y="92" width="160" height="76" rx="12"/>
+    <text class="cap" x="636" y="114">AWS LAMBDA</text>
+    <text class="t" x="636" y="137">Persist</text>
+    <text class="s" x="636" y="156">検証・保存・索引</text>
+  </g>
+  <g style="--c:#ed7100">
+    <rect class="base" x="800" y="92" width="160" height="76" rx="12"/>
+    <rect class="card" x="800" y="92" width="160" height="76" rx="12"/>
+    <text class="cap" x="816" y="114">AWS LAMBDA</text>
+    <text class="t" x="816" y="137">PostPending</text>
+    <text class="s" x="816" y="156">Slack に投稿</text>
+  </g>
+  <g style="--c:var(--ext)">
+    <rect class="base" x="1010" y="92" width="170" height="76" rx="12"/>
+    <rect class="card" x="1010" y="92" width="170" height="76" rx="12"/>
+    <text class="cap" x="1026" y="114">DESTINATION</text>
+    <text class="t" x="1026" y="137">Slack</text>
+    <text class="s" x="1026" y="156">親メッセージ + スレッド</text>
+  </g>
+  <g style="--c:var(--ext)">
+    <rect class="base" x="248" y="262" width="160" height="76" rx="12"/>
+    <rect class="card" x="248" y="262" width="160" height="76" rx="12"/>
+    <text class="cap" x="264" y="284">SOURCE</text>
+    <text class="t" x="264" y="307">What's New</text>
+    <text class="s" x="264" y="326">API / RSS</text>
+  </g>
+  <g style="--c:#01a88d">
+    <rect class="base" x="428" y="262" width="172" height="76" rx="12"/>
+    <rect class="card" x="428" y="262" width="172" height="76" rx="12"/>
+    <text class="cap" x="444" y="284">AMAZON BEDROCK</text>
+    <text class="t" x="444" y="307">Claude / Cohere</text>
+    <text class="s" x="444" y="326">推論・埋め込み</text>
+  </g>
+  <g style="--c:#7aa116">
+    <rect class="base" x="620" y="262" width="160" height="76" rx="12"/>
+    <rect class="card" x="620" y="262" width="160" height="76" rx="12"/>
+    <text class="cap" x="636" y="284">AMAZON S3</text>
+    <text class="t" x="636" y="307">S3 Vectors</text>
+    <text class="s" x="636" y="326">ハイブリッド検索</text>
+  </g>
+  <g style="--c:#01a88d">
+    <rect class="base" x="800" y="262" width="160" height="76" rx="12"/>
+    <rect class="card" x="800" y="262" width="160" height="76" rx="12"/>
+    <text class="cap" x="816" y="284">BEDROCK AGENTCORE</text>
+    <text class="t" x="816" y="307">Gateway</text>
+    <text class="s" x="816" y="326">IAM ・ OAuth</text>
+  </g>
+  <g style="--c:var(--ext)">
+    <rect class="base" x="1010" y="262" width="170" height="76" rx="12"/>
+    <rect class="card" x="1010" y="262" width="170" height="76" rx="12"/>
+    <text class="cap" x="1026" y="284">CLIENT</text>
+    <text class="t" x="1026" y="307">MCP クライアント</text>
+    <text class="s" x="1026" y="326">Claude Code ・ SaaS</text>
+  </g>
+
+  <path class="flow" d="M198 130 H244" marker-end="url(#arrow)"/>
+  <path class="flow" d="M408 130 H424" marker-end="url(#arrow)"/>
+  <path class="flow" d="M600 130 H616" marker-end="url(#arrow)"/>
+  <path class="flow" d="M780 130 H796" marker-end="url(#arrow)"/>
+  <path class="flow" d="M960 130 H1006" marker-end="url(#arrow)"/>
+  <path class="flow" d="M328 262 V172" marker-end="url(#arrow)"/>
+  <path class="flow" d="M514 172 V258" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="flow" d="M700 168 V258" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="336" y="222">取得</text>
+  <text class="edge-label" x="522" y="222">推論</text>
+  <text class="edge-label" x="708" y="222">埋め込み・索引</text>
+
+  <path class="mcp" d="M1010 300 H964" marker-end="url(#arrow-mcp)"/>
+  <path class="mcp" d="M800 300 H784" marker-end="url(#arrow-mcp)"/>
+  <path class="mcp" d="M584 168 V238 H880 V258" marker-end="url(#arrow-mcp)"/>
+  <text class="edge-label" x="890" y="252">関連する過去の解説を検索</text>
+
+  <path class="flow" d="M20 384 H52" style="animation:none"/>
+  <text class="legend" x="60" y="388">解説パイプライン（30 分ごと + 毎日 1 回）</text>
+  <path class="mcp" d="M330 384 H362" style="animation:none"/>
+  <text class="legend" x="370" y="388">MCP（過去の解説の検索・参照）</text>
+</svg>

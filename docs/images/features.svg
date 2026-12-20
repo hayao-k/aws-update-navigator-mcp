@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="168" viewBox="0 0 1200 168" role="img" aria-labelledby="title">
+  <title id="title">主な機能: 遅れて掲載された記事も拾う、事実と推測を分けて解説、日英のハイブリッド検索、2 種類の認証で MCP を提供</title>
+  <style>
+    svg { --card: #ffffff; --text: #1f2328; --muted: #59636e; --tint: 0.07; }
+    @media (prefers-color-scheme: dark) {
+      svg { --card: #0d1117; --text: #e6edf3; --muted: #9198a1; --tint: 0.12; }
+    }
+    text { font-family: 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif; }
+    .base { fill: var(--card); }
+    .card { fill: var(--c); fill-opacity: var(--tint); stroke: var(--c); stroke-opacity: 0.55; stroke-width: 1.2; }
+    .cap { font: 700 11px ui-monospace, 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.8px; fill: var(--c); }
+    .h { font-size: 18px; font-weight: 700; fill: var(--text); }
+    .p { font-size: 14px; fill: var(--muted); }
+  </style>
+
+  <g style="--c:#e7157b">
+    <rect class="base" x="0.5" y="0.5" width="285" height="167" rx="12"/>
+    <rect class="card" x="0.5" y="0.5" width="285" height="167" rx="12"/>
+    <text class="cap" x="20.5" y="30">01  COLLECT</text>
+    <text class="h" x="20.5" y="62">遅れて掲載された記事も拾う</text>
+    <text class="p" x="20.5" y="96">30 分ごとに直近 7 日分、毎日 1 回</text>
+    <text class="p" x="20.5" y="118">30 日分を取得し直し、未処理の記事</text>
+    <text class="p" x="20.5" y="140">だけを解説します。</text>
+  </g>
+  <g style="--c:#01a88d">
+    <rect class="base" x="305.5" y="0.5" width="285" height="167" rx="12"/>
+    <rect class="card" x="305.5" y="0.5" width="285" height="167" rx="12"/>
+    <text class="cap" x="325.5" y="30">02  EXPLAIN</text>
+    <text class="h" x="325.5" y="62">事実と推測を分けて解説</text>
+    <text class="p" x="325.5" y="96">「アップデートからわかること」と</text>
+    <text class="p" x="325.5" y="118">「何ができるようになったか」を</text>
+    <text class="p" x="325.5" y="140">分けて Slack に投稿します。</text>
+  </g>
+  <g style="--c:#7aa116">
+    <rect class="base" x="610.5" y="0.5" width="285" height="167" rx="12"/>
+    <rect class="card" x="610.5" y="0.5" width="285" height="167" rx="12"/>
+    <text class="cap" x="630.5" y="30">03  SEARCH</text>
+    <text class="h" x="630.5" y="62">日英のハイブリッド検索</text>
+    <text class="p" x="630.5" y="96">S3 Vectors で、日本語・英語の</text>
+    <text class="p" x="630.5" y="118">全文検索（BM25）とベクトル検索を</text>
+    <text class="p" x="630.5" y="140">組み合わせて過去の解説を探します。</text>
+  </g>
+  <g style="--c:#8b8cf8">
+    <rect class="base" x="915.5" y="0.5" width="283.5" height="167" rx="12"/>
+    <rect class="card" x="915.5" y="0.5" width="283.5" height="167" rx="12"/>
+    <text class="cap" x="935.5" y="30">04  MCP</text>
+    <text class="h" x="935.5" y="62">2 種類の認証で MCP を提供</text>
+    <text class="p" x="935.5" y="96">Claude Code からは SigV4、</text>
+    <text class="p" x="935.5" y="118">SaaS 型の AI エージェントからは</text>
+    <text class="p" x="935.5" y="140">OAuth（Cognito）で接続します。</text>
+  </g>
+</svg>
