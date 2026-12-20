@@ -156,7 +156,7 @@ claude mcp add aws-updates --scope user -- uvx mcp-proxy-for-aws-cli@latest <Gat
 ### MCP（OAuth で SaaS 型のクライアントから使う）
 SigV4 を使えない SaaS 型の MCP クライアント向けに、Cognito の JWT で認証する Gateway をもう 1 つ用意しています（同じツールを提供）。
 クライアントは MCP の認可仕様に従い、Gateway が返す保護リソースのメタデータ（RFC 9728）から Cognito を見つけ、
-authorization code + PKCE（S256）でトークンを取ります。クライアントは事前登録で、DCR には対応していません。
+authorization code + PKCE（S256）でトークンを取ります。クライアントは事前登録です（Cognito の DCR は有効にしていません）。
 
 | 項目 | 値（`cdk-outputs.json`） |
 |---|---|
