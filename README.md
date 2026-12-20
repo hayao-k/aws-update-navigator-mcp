@@ -21,7 +21,7 @@ AWS What's New を定期的に取得し、Amazon Bedrock AgentCore harness で�
 ## 構成
 
 <p align="center">
-  <img src="docs/images/architecture.svg" alt="構成図: EventBridge Scheduler、Step Functions、AgentCore harness、Slack、S3 Vectors、AgentCore Gateway" width="100%">
+  <img src="docs/images/architecture.svg" alt="構成図: EventBridge Scheduler、Step Functions、AgentCore harness、Slack、S3 Vectors、DynamoDB、AgentCore Gateway、archive-tools（Lambda）" width="100%">
 </p>
 
 AWS のアイコンを使った詳しい図は [docs/architecture.drawio](docs/architecture.drawio)（draw.io 形式）にあります。

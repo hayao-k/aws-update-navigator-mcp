@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title">
-  <title id="title">構成: EventBridge Scheduler が Step Functions を起動し、AgentCore harness で解説して Slack に投稿する。解説は S3 Vectors に索引し、AgentCore Gateway 経由の MCP で検索できる</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title">
+  <title id="title">構成: EventBridge Scheduler が Step Functions を起動し、AgentCore harness で解説して Slack に投稿する。解説は S3 Vectors と DynamoDB に保存し、MCP クライアントは AgentCore Gateway 経由で archive-tools の Lambda を呼んで検索・参照する</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" class="arrowhead"/>
@@ -99,21 +99,36 @@
     <text class="t" x="636" y="307">S3 Vectors</text>
     <text class="s" x="636" y="326">ハイブリッド検索</text>
   </g>
-  <g style="--c:#01a88d">
+  <g style="--c:#2f6fde">
     <rect class="base" x="800" y="262" width="160" height="76" rx="12"/>
     <rect class="card" x="800" y="262" width="160" height="76" rx="12"/>
-    <text class="cap" x="816" y="284">BEDROCK AGENTCORE</text>
-    <text class="t" x="816" y="307">Gateway</text>
-    <text class="s" x="816" y="326">IAM ・ OAuth</text>
+    <text class="cap" x="816" y="284">AMAZON DYNAMODB</text>
+    <text class="t" x="816" y="307">Updates</text>
+    <text class="s" x="816" y="326">記事の状態・解説</text>
+  </g>
+  <g style="--c:#ed7100">
+    <rect class="base" x="620" y="410" width="160" height="76" rx="12"/>
+    <rect class="card" x="620" y="410" width="160" height="76" rx="12"/>
+    <text class="cap" x="636" y="432">AWS LAMBDA</text>
+    <text class="t" x="636" y="455">archive-tools</text>
+    <text class="s" x="636" y="474">search / get / list</text>
+  </g>
+  <g style="--c:#01a88d">
+    <rect class="base" x="800" y="410" width="160" height="76" rx="12"/>
+    <rect class="card" x="800" y="410" width="160" height="76" rx="12"/>
+    <text class="cap" x="816" y="432">BEDROCK AGENTCORE</text>
+    <text class="t" x="816" y="455">Gateway</text>
+    <text class="s" x="816" y="474">IAM ・ OAuth</text>
   </g>
   <g style="--c:var(--ext)">
-    <rect class="base" x="1010" y="262" width="170" height="76" rx="12"/>
-    <rect class="card" x="1010" y="262" width="170" height="76" rx="12"/>
-    <text class="cap" x="1026" y="284">CLIENT</text>
-    <text class="t" x="1026" y="307">MCP クライアント</text>
-    <text class="s" x="1026" y="326">Claude Code ・ SaaS</text>
+    <rect class="base" x="1010" y="410" width="170" height="76" rx="12"/>
+    <rect class="card" x="1010" y="410" width="170" height="76" rx="12"/>
+    <text class="cap" x="1026" y="432">CLIENT</text>
+    <text class="t" x="1026" y="455">MCP クライアント</text>
+    <text class="s" x="1026" y="474">Claude Code ・ SaaS</text>
   </g>
 
+  <!-- pipeline -->
   <path class="flow" d="M198 130 H244" marker-end="url(#arrow)"/>
   <path class="flow" d="M408 130 H424" marker-end="url(#arrow)"/>
   <path class="flow" d="M600 130 H616" marker-end="url(#arrow)"/>
@@ -122,17 +137,26 @@
   <path class="flow" d="M328 262 V172" marker-end="url(#arrow)"/>
   <path class="flow" d="M514 172 V258" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <path class="flow" d="M700 168 V258" marker-end="url(#arrow)"/>
+  <path class="flow" d="M880 188 V258" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <text class="edge-label" x="336" y="222">取得</text>
   <text class="edge-label" x="522" y="222">推論</text>
   <text class="edge-label" x="708" y="222">埋め込み・索引</text>
+  <text class="edge-label" x="888" y="222">状態の読み書き</text>
 
-  <path class="mcp" d="M1010 300 H964" marker-end="url(#arrow-mcp)"/>
-  <path class="mcp" d="M800 300 H784" marker-end="url(#arrow-mcp)"/>
-  <path class="mcp" d="M584 168 V238 H880 V258" marker-end="url(#arrow-mcp)"/>
-  <text class="edge-label" x="890" y="252">関連する過去の解説を検索</text>
+  <!-- mcp -->
+  <path class="mcp" d="M1010 456 H964" marker-end="url(#arrow-mcp)"/>
+  <path class="mcp" d="M800 448 H784" marker-end="url(#arrow-mcp)"/>
+  <path class="mcp" d="M700 410 V342" marker-end="url(#arrow-mcp)"/>
+  <path class="mcp" d="M760 410 V380 H880 V342" marker-end="url(#arrow-mcp)"/>
+  <path class="mcp" d="M620 448 H514 V342" marker-end="url(#arrow-mcp)"/>
+  <path class="mcp" d="M586 168 V238 H990 V422 H964" marker-end="url(#arrow-mcp)"/>
+  <text class="edge-label" x="708" y="372">検索</text>
+  <text class="edge-label" x="888" y="372">解説の取得</text>
+  <text class="edge-label" x="524" y="378">検索語の埋め込み</text>
+  <text class="edge-label" x="1000" y="300">関連する過去の解説を検索</text>
 
-  <path class="flow" d="M20 384 H52" style="animation:none"/>
-  <text class="legend" x="60" y="388">解説パイプライン（30 分ごと + 毎日 1 回）</text>
-  <path class="mcp" d="M330 384 H362" style="animation:none"/>
-  <text class="legend" x="370" y="388">MCP（過去の解説の検索・参照）</text>
+  <path class="flow" d="M20 524 H52" style="animation:none"/>
+  <text class="legend" x="60" y="528">解説パイプライン（30 分ごと + 毎日 1 回）</text>
+  <path class="mcp" d="M330 524 H362" style="animation:none"/>
+  <text class="legend" x="370" y="528">MCP（過去の解説の検索・参照）</text>
 </svg>
