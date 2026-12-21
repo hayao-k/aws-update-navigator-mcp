@@ -65,14 +65,19 @@ const ARCHIVE_TOOLS: ToolDefinition[] = [
   },
   {
     name: 'list_recent',
-    description: 'List recently explained AWS updates, newest first, optionally filtered by service.',
+    description:
+      'List explained AWS updates posted in a period, newest first, optionally filtered by service. ' +
+      'Without since/until it lists the last 7 days. The response has total (the number of matching updates in the period) ' +
+      'and, when more items remain, next_token. Use total to answer "how many" questions without listing every item.',
     inputSchema: {
       type: T.OBJECT,
       properties: {
-        days: { type: T.INTEGER, description: 'How many days back to list (1-90, default 7). Ignored when since is given.' },
-        since: { type: T.STRING, description: 'Optional start of the posting date. ISO 8601; a date-only value is a day in JST.' },
+        days: { type: T.INTEGER, description: 'How many days back from until (or now) to list (1-90, default 7). Ignored when since is given.' },
+        since: { type: T.STRING, description: 'Optional start of the posting date. ISO 8601; a date-only value (YYYY-MM-DD) is a day in JST.' },
+        until: { type: T.STRING, description: 'Optional end of the posting date (inclusive). ISO 8601; a date-only value is a day in JST.' },
         service: { type: T.STRING, description: 'Optional case-insensitive substring match on service names, e.g. "lambda".' },
-        limit: { type: T.INTEGER, description: 'Maximum number of items (1-100, default 30).' },
+        limit: { type: T.INTEGER, description: 'Maximum number of items per call (1-100, default 30).' },
+        next_token: { type: T.STRING, description: 'Optional. Pass next_token from the previous response with the same other arguments to get the next items.' },
       },
     },
   },

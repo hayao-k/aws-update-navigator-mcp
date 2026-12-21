@@ -67,7 +67,7 @@ AgentCore Gateway "update-archive"（MCP サーバーとして外部に提供）
   target       : Lambda "archive-tools"
      - search_updates(query, service?, from?, to?, limit?)  … S3 Vectors によるセマンティック検索 + メタデータフィルタ
      - get_update(id | url)                                  … 解説の全文
-     - list_recent(days?, service?)                          … 最近の一覧
+     - list_recent(days?, since?, until?, service?, next_token?) … 期間内の一覧（total 付き）
 ```
 
 ### データモデル

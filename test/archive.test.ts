@@ -198,5 +198,93 @@ describe('archive-tools', () => {
     expect(all.items.map((i) => i.id)).toEqual(['c', 'b', 'a']);
     const lambda = await listRecent({ service: 'lambda' }, deps({ sendDdb, now: () => new Date('2026-11-23T00:00:00Z') }));
     expect(lambda.items.map((i) => i.id)).toEqual(['c', 'a']);
+    expect(lambda.total).toBe(2);
+    expect(lambda).not.toHaveProperty('next_token');
+  });
+
+  describe('list_recent の期間指定とページ分割', () => {
+    /** status ごとに行を持ち、Query のキー条件（since / until）を再現するモック */
+    const table = (rows: Array<{ id: string; postedAt: string; status: string; services?: string[] }>) => {
+      const queries: any[] = [];
+      const sendDdb = (async (cmd: any) => {
+        if (cmd.constructor.name === 'QueryCommand') {
+          queries.push(cmd.input);
+          const v = cmd.input.ExpressionAttributeValues;
+          return {
+            Items: rows
+              .filter((r) => r.status === v[':s'] && r.postedAt >= v[':since'] && (!v[':until'] || r.postedAt <= v[':until']))
+              .map((r) => ({ id: r.id, postedAt: r.postedAt })),
+          };
+        }
+        const keys = cmd.input.RequestItems.t.Keys as Array<{ id: string }>;
+        return {
+          Responses: {
+            t: keys.map((k) => {
+              const r = rows.find((x) => x.id === k.id)!;
+              return { ...r, title: r.id.toUpperCase(), explanation: { title_ja: r.id, summary: 's' } };
+            }),
+          },
+        };
+      }) as any;
+      return { sendDdb, queries };
+    };
+    const now = () => new Date('2026-12-10T00:00:00Z');
+
+    it('until を指定すると BETWEEN で期間を絞り、日付だけの値は JST の 1 日として扱う', async () => {
+      const t = table([
+        { id: 'before', postedAt: '2026-11-27T14:59:59.000Z', status: 'POSTED' },
+        { id: 'first', postedAt: '2026-11-27T15:00:00.000Z', status: 'POSTED' },
+        { id: 'last', postedAt: '2026-12-06T14:59:59.000Z', status: 'EXPLAINED' },
+        { id: 'after', postedAt: '2026-12-06T15:00:00.000Z', status: 'POSTED' },
+      ]);
+      const res = await listRecent({ since: '2026-11-28', until: '2026-12-06' }, deps({ sendDdb: t.sendDdb, now }));
+      expect(t.queries[0].KeyConditionExpression).toContain('BETWEEN :since AND :until');
+      expect(res).toMatchObject({ since: '2026-11-27T15:00:00.000Z', until: '2026-12-06T14:59:59.999Z', total: 2 });
+      expect(res.items.map((i) => i.id)).toEqual(['last', 'first']);
+    });
+
+    it('since を省略して until を指定すると、until から days 日さかのぼる', async () => {
+      const t = table([{ id: 'x', postedAt: '2026-12-01T00:00:00.000Z', status: 'POSTED' }]);
+      const res = await listRecent({ until: '2026-12-02T00:00:00Z', days: 3 }, deps({ sendDdb: t.sendDdb, now }));
+      expect(res.since).toBe('2026-11-29T00:00:00.000Z');
+      expect(res.total).toBe(1);
+    });
+
+    it('total は limit に関係なく期間内の件数を返し、next_token で続きを重複なく取れる', async () => {
+      const rows = ['a', 'b', 'c', 'd', 'e'].map((id, i) => ({ id, postedAt: `2026-12-0${i + 1}T00:00:00.000Z`, status: 'POSTED' }));
+      const t = table(rows);
+      const d = deps({ sendDdb: t.sendDdb, now });
+      const p1 = await listRecent({ since: '2026-12-01', limit: 2 }, d);
+      expect(p1).toMatchObject({ total: 5, count: 2 });
+      expect(p1.items.map((i) => i.id)).toEqual(['e', 'd']);
+      // ページの合間に新しい記事が増えても、続きはずれない
+      rows.push({ id: 'f', postedAt: '2026-12-08T00:00:00.000Z', status: 'POSTED' });
+      const p2 = await listRecent({ since: '2026-12-01', limit: 2, next_token: p1.next_token }, d);
+      expect(p2.items.map((i) => i.id)).toEqual(['c', 'b']);
+      const p3 = await listRecent({ since: '2026-12-01', limit: 2, next_token: p2.next_token }, d);
+      expect(p3.items.map((i) => i.id)).toEqual(['a']);
+      expect(p3).not.toHaveProperty('next_token');
+    });
+
+    it('サービスで絞ったときの total は絞り込み後の件数', async () => {
+      const t = table([
+        { id: 'l1', postedAt: '2026-12-01T00:00:00.000Z', status: 'POSTED', services: ['AWS Lambda'] },
+        { id: 'e1', postedAt: '2026-12-02T00:00:00.000Z', status: 'POSTED', services: ['Amazon EC2'] },
+        { id: 'l2', postedAt: '2026-12-03T00:00:00.000Z', status: 'EXPLAINED', services: ['AWS Lambda'] },
+      ]);
+      const res = await listRecent({ since: '2026-12-01', service: 'lambda', limit: 1 }, deps({ sendDdb: t.sendDdb, now }));
+      expect(res).toMatchObject({ total: 2, count: 1 });
+      expect(res.items.map((i) => i.id)).toEqual(['l2']);
+      const next = await listRecent({ since: '2026-12-01', service: 'lambda', limit: 1, next_token: res.next_token }, deps({ sendDdb: t.sendDdb, now }));
+      expect(next.items.map((i) => i.id)).toEqual(['l1']);
+    });
+
+    it('不正な next_token と until は、ツールのエラーとして返す', async () => {
+      const t = table([]);
+      const d = deps({ sendDdb: t.sendDdb, now });
+      expect(await runTool('list_recent', { next_token: 'not-a-token' }, d)).toMatchObject({ error: expect.stringContaining('next_token') });
+      expect(await runTool('list_recent', { until: 'someday' }, d)).toMatchObject({ error: expect.stringContaining('until') });
+      expect(await runTool('list_recent', { since: '2026-12-05', until: '2026-12-01' }, d)).toMatchObject({ error: expect.stringContaining('since') });
+    });
   });
 });

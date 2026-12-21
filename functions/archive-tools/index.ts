@@ -107,16 +107,73 @@ export async function getUpdate(args: Record<string, unknown>, deps: ToolsDeps) 
   };
 }
 
-// ---- list_recent: 最近の解説一覧（掲載日時の新しい順） ----
+// ---- list_recent: 期間内の解説一覧（掲載日時の新しい順） ----
+
+/** 並び順（掲載日時の新しい順、同時刻は id の降順）での位置。next_token はこの位置を表す */
+interface ListCursor {
+  postedAt: string;
+  id: string;
+}
+const compareDesc = (a: ListCursor, b: ListCursor) => b.postedAt.localeCompare(a.postedAt) || b.id.localeCompare(a.id);
+
+/**
+ * 前回のページの最後の記事を next_token にする。何件目かではなく記事の位置で持つので、
+ * ページを取る間に新しい記事が増えても、続きがずれたり重複したりしない。
+ */
+export function encodeListCursor(c: ListCursor): string {
+  return Buffer.from(JSON.stringify([c.postedAt, c.id]), 'utf-8').toString('base64url');
+}
+
+export function decodeListCursor(token: string): ListCursor {
+  try {
+    const [postedAt, id] = JSON.parse(Buffer.from(token, 'base64url').toString('utf-8'));
+    if (typeof postedAt === 'string' && typeof id === 'string') return { postedAt, id };
+  } catch {
+    // 下で ToolInputError にする
+  }
+  throw new ToolInputError('Invalid next_token. Pass the value returned by the previous list_recent call as is.');
+}
+
+type ListRow = Record<string, unknown>;
+
+/** 記事の詳細を BatchGetItem でまとめて取る（100 件ずつ） */
+async function loadListRows(ids: string[], deps: ToolsDeps): Promise<Map<string, ListRow>> {
+  const rows = new Map<string, ListRow>();
+  for (let i = 0; i < ids.length; i += 100) {
+    const res: BatchGetCommandOutput = await deps.sendDdb(
+      new BatchGetCommand({
+        RequestItems: {
+          [deps.tableName]: {
+            Keys: ids.slice(i, i + 100).map((id) => ({ id })),
+            ProjectionExpression: 'id, #u, title, postedAt, explanation.title_ja, explanation.summary, services',
+            ExpressionAttributeNames: { '#u': 'url' },
+          },
+        },
+      }),
+    );
+    for (const r of res.Responses?.[deps.tableName] ?? []) rows.set(r.id as string, r);
+  }
+  return rows;
+}
+
 export async function listRecent(args: Record<string, unknown>, deps: ToolsDeps) {
   const days = clampInt(args.days, 7, 1, 90);
   const limit = clampInt(args.limit, 30, 1, 100);
   const service = args.service ? String(args.service).toLowerCase() : undefined;
   const now = (deps.now ?? (() => new Date()))();
-  const sinceMs = args.since ? parseDateBound(String(args.since), 'start') : now.getTime() - days * 86_400_000;
-  const since = new Date(Number.isFinite(sinceMs) ? sinceMs : now.getTime() - days * 86_400_000).toISOString();
 
-  const ids: Array<{ id: string; postedAt: string }> = [];
+  // 期間: until（省略時は現在）から days 日前まで。since を指定したらそちらを優先する
+  const untilMs = args.until ? parseDateBound(String(args.until), 'end') : NaN;
+  if (args.until && !Number.isFinite(untilMs)) throw new ToolInputError(`Invalid until: ${String(args.until)}`);
+  const endMs = Number.isFinite(untilMs) ? untilMs : now.getTime();
+  // 解釈できない since は、従来どおりエラーにせず days で決まる期間を使う
+  const sinceMs = args.since ? parseDateBound(String(args.since), 'start') : NaN;
+  const since = new Date(Number.isFinite(sinceMs) ? sinceMs : endMs - days * 86_400_000).toISOString();
+  const until = Number.isFinite(untilMs) ? new Date(untilMs).toISOString() : undefined;
+  if (until && since > until) throw new ToolInputError('since must be earlier than until.');
+  const cursor = args.next_token ? decodeListCursor(String(args.next_token)) : undefined;
+
+  const ids: ListCursor[] = [];
   for (const status of [Status.Explained, Status.Posted]) {
     let startKey: Record<string, unknown> | undefined;
     do {
@@ -124,9 +181,9 @@ export async function listRecent(args: Record<string, unknown>, deps: ToolsDeps)
         new QueryCommand({
           TableName: deps.tableName,
           IndexName: STATUS_INDEX,
-          KeyConditionExpression: '#s = :s AND postedAt >= :since',
+          KeyConditionExpression: until ? '#s = :s AND postedAt BETWEEN :since AND :until' : '#s = :s AND postedAt >= :since',
           ExpressionAttributeNames: { '#s': 'status' },
-          ExpressionAttributeValues: { ':s': status, ':since': since },
+          ExpressionAttributeValues: { ':s': status, ':since': since, ...(until ? { ':until': until } : {}) },
           ExclusiveStartKey: startKey,
         }),
       );
@@ -134,42 +191,48 @@ export async function listRecent(args: Record<string, unknown>, deps: ToolsDeps)
       startKey = res.LastEvaluatedKey;
     } while (startKey);
   }
-  ids.sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+  ids.sort(compareDesc);
 
-  // サービスで絞る場合は、取得後に部分一致（大文字小文字を無視）で判定する
-  const items: Array<Record<string, unknown>> = [];
-  for (let i = 0; i < ids.length && items.length < limit; i += 100) {
-    const keys = ids.slice(i, i + 100).map(({ id }) => ({ id }));
-    const res: BatchGetCommandOutput = await deps.sendDdb(
-      new BatchGetCommand({
-        RequestItems: {
-          [deps.tableName]: {
-            Keys: keys,
-            ProjectionExpression: 'id, #u, title, postedAt, explanation.title_ja, explanation.summary, services',
-            ExpressionAttributeNames: { '#u': 'url' },
-          },
-        },
-      }),
-    );
-    const byId = new Map((res.Responses?.[deps.tableName] ?? []).map((r) => [r.id as string, r]));
-    for (const { id } of ids.slice(i, i + 100)) {
-      const r = byId.get(id);
-      if (!r) continue;
-      const svcs = (r.services as string[] | undefined) ?? [];
-      if (service && !svcs.some((s) => s.toLowerCase().includes(service))) continue;
-      items.push({
+  // サービスで絞る場合は、期間内の全件の詳細を読んで部分一致（大文字小文字を無視）で判定する。
+  // 絞らない場合は、返すページの分だけ詳細を読む
+  let candidates = ids;
+  let rows: Map<string, ListRow> | undefined;
+  if (service) {
+    rows = await loadListRows(ids.map((c) => c.id), deps);
+    candidates = ids.filter(({ id }) => {
+      const svcs = (rows!.get(id)?.services as string[] | undefined) ?? [];
+      return svcs.some((s) => s.toLowerCase().includes(service));
+    });
+  }
+  const total = candidates.length;
+  const start = cursor ? candidates.findIndex((c) => compareDesc(cursor, c) < 0) : 0;
+  const page = start < 0 ? [] : candidates.slice(start, start + limit);
+  rows ??= await loadListRows(page.map((c) => c.id), deps);
+
+  const items = page.flatMap(({ id }) => {
+    const r = rows!.get(id);
+    if (!r) return [];
+    return [
+      {
         id,
         url: r.url,
         title_ja: (r.explanation as { title_ja?: string } | undefined)?.title_ja,
         title: r.title,
         postedAt: r.postedAt,
-        services: svcs,
+        services: (r.services as string[] | undefined) ?? [],
         summary: (r.explanation as { summary?: string } | undefined)?.summary,
-      });
-      if (items.length >= limit) break;
-    }
-  }
-  return { since, count: items.length, items };
+      },
+    ];
+  });
+  const hasMore = start >= 0 && start + page.length < candidates.length;
+  return {
+    since,
+    ...(until ? { until } : {}),
+    total,
+    count: items.length,
+    items,
+    ...(hasMore ? { next_token: encodeListCursor(page[page.length - 1]) } : {}),
+  };
 }
 
 export async function runTool(name: ToolName, args: Record<string, unknown>, deps: ToolsDeps) {

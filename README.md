@@ -47,7 +47,7 @@ Claude Code など ──(SigV4: mcp-proxy-for-aws-cli)──▶ AgentCore Gatew
                                                       └─ archive-tools (Lambda)
                                                            ├─ search_updates  S3 Vectors のハイブリッド検索（意味 + BM25、日本語/英語）
                                                            ├─ get_update      DynamoDB から解説全文
-                                                           └─ list_recent     DynamoDB から最近の解説一覧
+                                                           └─ list_recent     DynamoDB から期間内の解説一覧
 ```
 
 </details>
@@ -141,7 +141,7 @@ claude mcp add aws-updates --scope user -- uvx mcp-proxy-for-aws-cli@latest <Gat
 |---|---|
 | `search_updates` | 日本語の解説と英語の原文を対象にしたハイブリッド検索（意味の近さ + キーワード）。サービス名・期間で絞り込める |
 | `get_update` | 1 件の解説全文（概要・変更点・仮説・注意点）。未解説の記事は英語の原文を返す |
-| `list_recent` | 最近の解説一覧（新しい順）。サービス名の部分一致で絞り込める |
+| `list_recent` | 期間内の解説一覧（新しい順）。期間（`since` / `until`）とサービス名の部分一致で絞り込める。期間内の件数（`total`）を返し、続きは `next_token` で取得する |
 
 - 検索対象は、解説済みの記事に加えて、`SEEDED`（運用開始前の 30 日分）の記事も英語の原文で入っています。
 - 動作確認: `AWS_PROFILE=<profile> AWS_REGION=ap-northeast-1 npx tsx scripts/mcp-smoke.ts "検索語"`
